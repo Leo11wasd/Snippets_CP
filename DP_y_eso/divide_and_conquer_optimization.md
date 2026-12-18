@@ -7,45 +7,42 @@
 
 ## Notes
 
-### How to recognize Divide & Conquer DP Optimization
+### **Cómo reconocer la optimización de DP con Divide & Conquer**
 
-A common form is:
-
-$$
-
-dp[k][i] = \min_{j<i}{dp[k-1][j] + cost(j,i)}
+Una forma común de esta programación dinámica es:
 
 $$
-where we want to compute the DP for (k) groups/segments and (i) positions.
-
-The key question is whether the **optimal transition point is monotonic**:
+dp[k][i] = \min_{j<i}\left\{dp[k-1][j]+cost(j,i)\right\}
 $$
 
-opt[k][i] \le opt[k][i+1].
+donde queremos calcular la DP para $k$ grupos o segmentos y $i$ posiciones.
+
+La pregunta clave es si **el punto óptimo de transición es monótono**:
 
 $$
-In other words, as (i) increases, the value of (j) giving the best transition never moves to the left.
+opt[k][i] \leq opt[k][i+1]
+$$
 
-If this property holds, we can compute a whole DP row with divide and conquer:
+En otras palabras, conforme aumenta $i$, el valor de $j$ que proporciona la mejor transición nunca se desplaza hacia la izquierda.
 
-* Compute the answer for the midpoint (mid).
-* Only search (j) inside the range ([optL,optR]).
-* Once the best (j=opt) is found:
+Si se cumple esta propiedad, podemos calcular una fila completa de la DP utilizando Divide & Conquer:
 
-  * recursively solve the left half with (j\in[optL,opt])
-  * recursively solve the right half with (j\in[opt,optR]).
+- Calcular la respuesta para el punto medio (`mid`).
+- Buscar $j$ únicamente dentro del intervalo $[optL,optR]$.
+- Una vez encontrado el mejor $j=opt$:
+  - Resolver recursivamente la mitad izquierda con $j\in[optL,opt]$.
+  - Resolver recursivamente la mitad derecha con $j\in[opt,optR]$.
 
-This reduces the complexity of one row from (O(n^2)) to roughly (O(n\log n)), giving (O(kn\log n)) overall.
+Esto reduce la complejidad de calcular una fila de $O(n^2)$ a $O(n\log n)$, obteniendo una complejidad total de $O(kn\log n)$.
 
-**Recognition checklist:**
+**Criterios para reconocer esta optimización:**
 
-1. The DP has the form `dp[k][i] = min/max over j < i`.
-2. There are many possible transition points (j), making the naive solution (O(kn^2)).
-3. The cost of a transition `cost(j,i)` can be computed efficiently.
-4. Most importantly, the optimal (j) is **monotonic** as (i) increases.
+1. La DP tiene la forma `dp[k][i] = min/max sobre j < i`.
+2. Existen muchos puntos de transición posibles $j$, lo que hace que la solución ingenua tenga una complejidad de $O(kn^2)$.
+3. El costo de una transición `cost(j,i)` puede calcularse eficientemente.
+4. Lo más importante: el valor óptimo de $j$ es **monótono** conforme aumenta $i$.
 
-The monotonicity usually follows from a property of `cost`, often related to the **quadrangle inequality / Monge property**. If you can prove that, Divide & Conquer DP optimization is a strong candidate.
-
+La monotonía generalmente se deriva de alguna característica de la función `cost`, frecuentemente relacionada con la **desigualdad cuadrangular (Quadrangle Inequality) o la propiedad de Monge**. Si puedes demostrar esta monotonía, la optimización de DP con Divide & Conquer es una buena candidata.
 
 ## Code
 

@@ -5,10 +5,12 @@
 - Time:
 - Memory:
 
-## Notes
+## Notes 
 
-// ejemplo de uso
+- 
 
+## ejemplo de uso
+```cpp
 LazySeg seg(n);
 
 // false = valores en vertices; true = valores en aristas.
@@ -32,8 +34,7 @@ cout << hld.queryPath(3, 4) << '\n';
 hld.modifySubtree(1, 2);
 
 cout << hld.querySubtree(1) << '\n';
-
-
+```
 ## Code
 
 ```cpp

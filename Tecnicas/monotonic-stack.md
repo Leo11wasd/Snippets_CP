@@ -7,16 +7,13 @@
 
 ## Notes
 
-- Encontrar la cantidad de elementos consecutivos en
-los que cada elemento de v[i] es el mínimo. 
-- Si se quiere el intervalo
-en el que se es el máximo, mete al stack como base {mx,-1} o {mx,n}
-y cambia las desigualdades de los whiles
+- Encontrar la cantidad de elementos consecutivos entre los que cada elemento $v[i]$ es el mínimo.
 
-    - izquierda[i]=cantidad de elementos a la izquierda menores estricto que v[i]+1 (el mismo)
+- Si se quiere encontrar el intervalo en el que cada elemento es el máximo, introduce al stack como base `{mx,-1}` o `{mx,n}` y cambia las desigualdades de los `while`.
 
-    - derecha[i]=cantidad de elementos a la derecha menores que v[i]+1 (el mismo)
+    - $\text{izquierda}[i]$: cantidad de elementos consecutivos a la izquierda estrictamente menores que $v[i]$, más $1$ (el propio elemento).
 
+    - $\text{derecha}[i]$: cantidad de elementos consecutivos a la derecha menores que $v[i]$, más $1$ (el propio elemento).
 ## Code
 
 ```cpp

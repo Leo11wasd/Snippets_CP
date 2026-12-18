@@ -8,12 +8,13 @@
 ## Notes
 
 
-Given a list of n integers, your task is to calculate for each element x:
-- a) the number of elements y such that x | y = x (submascaras de x)
-- b) the number of elements y such that x & y = x (supermascaras de x)
-- c) the number of elements y such that x & y != 0
+Dada una lista de $n$ enteros, tu tarea es calcular, para cada elemento $x$:
 
-dónde | y & son operadores bitwise
+- **a)** La cantidad de elementos $y$ tales que $x \mid y = x$ (submáscaras de $x$).
+- **b)** La cantidad de elementos $y$ tales que $x \mathbin{\&} y = x$ (supermáscaras de $x$).
+- **c)** La cantidad de elementos $y$ tales que $x \mathbin{\&} y \neq 0$ (elementos que comparten al menos un bit encendido con $x$).
+
+Donde `|` y `&` son operadores bitwise.
 ## Code
 
 ```cpp

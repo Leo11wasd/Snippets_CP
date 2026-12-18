@@ -6,18 +6,19 @@
 
 ## Notes
 
-Whenever we have a problem for which we have to answer range queries over some array, we can do the following :
-- Expand the subarray: Get the answer for some subarray **[l-1,r]** or **[l,r+1]** from the array **[l,r]**;(ideally in **O(1)** time)
-- Contract the subarray: Get the answer for some subarray **[l+1,r]** or **[l,r-1]** from the array **[l,r]**; (ideally in **O(1)** time)
-- The queries can be answered offline
+Cuando tenemos un problema en el que debemos responder consultas sobre rangos de un arreglo y se cumplen las siguientes condiciones:
 
-We can sort the queries in some intelligent way such that it enables us to answer them using only contraction and expansion operations.
+- **Expandir el subarreglo:** obtener la respuesta para el subarreglo $[l-1,r]$ o $[l,r+1]$ a partir de la respuesta del subarreglo $[l,r]$, idealmente en tiempo $O(1)$.
+- **Contraer el subarreglo:** obtener la respuesta para el subarreglo $[l+1,r]$ o $[l,r-1]$ a partir de la respuesta del subarreglo $[l,r]$, idealmente en tiempo $O(1)$.
+- Las consultas pueden responderse de manera offline.
 
-We can split the array in blocks of size $\sqrt{N}$ and answer the queries depending on which block they start in.
+Podemos ordenar las consultas estratégicamente de tal manera que sea posible responderlas utilizando únicamente operaciones de contracción y expansión.
 
-We will first answer all queries which have the left index in block 0, then answer all queries which have left index in block 1 and so on. And also we will have to answer the queries of a block in a special order, namely sorted by the right index of the queries.
+Podemos dividir el arreglo en bloques de tamaño $\sqrt{N}$ y responder las consultas dependiendo del bloque en el que comienza cada una.
 
+Primero responderemos todas las consultas cuyo índice izquierdo pertenezca al bloque $0$, después todas aquellas cuyo índice izquierdo pertenezca al bloque $1$, y así sucesivamente.
 
+Además, debemos responder las consultas de cada bloque en un orden particular: ordenadas por su índice derecho.
 
 - https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm
 

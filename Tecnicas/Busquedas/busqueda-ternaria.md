@@ -1,10 +1,26 @@
 # Ternary search
+La formulación típica de un problema que puede resolverse mediante búsqueda ternaria es la siguiente: dada una función convexa o cóncava, encontrar su mínimo o máximo.
 
-The typical formulation of a problem which can be solved through ternary search is the following: Given a convex function, find its minimum/maximum.
-Univariate convex functions are u or n shaped functions. They satisfy $f(x-\epsilon)\leq f(x) \geq f(x+\epsilon)$ or $f(x-\epsilon)\geq f(x) \leq f(x+\epsilon)$ for a unique value x.
+Las funciones convexas o cóncavas univariadas tienen forma de U o de U invertida. Para un único valor de $x$, satisfacen alguna de las siguientes condiciones:
 
-For CP problems, The evaluation of $f(x)$ is usually cheap/easy to implement but its not feasable to calculate it for all x values in some range of interest. If we now that our function is convex, we can find $x$ using a similar approach as the binary search one: Choose two element $m_1,m_2 \in [L,R]$ the current range. Evaluate $f(m_1) and f(m_2)$ and check whether $f(m_1)<f(m_2)$. Shorten the range depending on the result and the shape of $f$.
+$$
+f(x-\epsilon)\leq f(x)\geq f(x+\epsilon)
+$$
 
+o bien:
+
+$$
+f(x-\epsilon)\geq f(x)\leq f(x+\epsilon)
+$$
+
+En problemas de programación competitiva, evaluar $f(x)$ suele ser computacionalmente barato o sencillo de implementar, pero no es factible hacerlo para todos los valores de $x$ dentro de un intervalo de interés.
+
+Si sabemos que nuestra función es convexa o cóncava, podemos encontrar $x$ utilizando un enfoque similar al de la búsqueda binaria:
+
+- Elegir dos elementos $m_1,m_2\in[L,R]$, donde $[L,R]$ es el intervalo actual.
+- Evaluar $f(m_1)$ y $f(m_2)$.
+- Verificar si $f(m_1)<f(m_2)$.
+- Reducir el intervalo dependiendo del resultado de la comparación y de la forma de $f$.
 ## Complexity
 
 - Time: $O(\log_3{N})$
